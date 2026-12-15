@@ -1,6 +1,7 @@
 <linker>
   <assembly fullname="Unity.Addressables, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null" preserve="all">
     <type fullname="UnityEngine.AddressableAssets.Addressables" preserve="all" />
+    <type fullname="UnityEngine.AddressableAssets.AssetReferenceGameObject" preserve="nothing" serialized="true" />
   </assembly>
   <assembly fullname="Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null" preserve="all">
     <type fullname="UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider" preserve="all" />
@@ -25,7 +26,15 @@
   </assembly>
   <assembly fullname="ZooWorld.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
     <type fullname="ZooWorld.Gameplay.Animals.AnimalBody" preserve="all" />
+    <type fullname="ZooWorld.Gameplay.Configs.AnimalConfig" preserve="all" />
+    <type fullname="ZooWorld.Gameplay.Configs.JumpMovementConfig" preserve="all" />
+    <type fullname="ZooWorld.Gameplay.Configs.LinearMovementConfig" preserve="all" />
     <type fullname="ZooWorld.Gameplay.Presentation.SpawnPop" preserve="all" />
     <type fullname="ZooWorld.Gameplay.Presentation.VelocityFacing" preserve="all" />
+  </assembly>
+  <assembly fullname="ZooWorld.Core">
+    <type fullname="ZooWorld.Core.Movement.JumpSettings" preserve="nothing" serialized="true" />
+    <type fullname="ZooWorld.Core.Movement.LinearSettings" preserve="nothing" serialized="true" />
+    <type fullname="ZooWorld.Core.Randomness.FloatRange" preserve="nothing" serialized="true" />
   </assembly>
 </linker>
