@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -11,6 +13,7 @@ using ZooWorld.Gameplay.Configs;
 namespace ZooWorld.Gameplay.Animals {
     public sealed class AnimalSpawner : IAsyncStartable {
         private readonly ISpawnConfig _config;
+        private readonly IAnimalCatalog _catalog;
         private readonly AnimalBodyPool _bodies;
         private readonly AnimalFactory _factory;
         private readonly AnimalPopulation _population;
@@ -19,12 +22,14 @@ namespace ZooWorld.Gameplay.Animals {
 
         public AnimalSpawner(
             ISpawnConfig config,
+            IAnimalCatalog catalog,
             AnimalBodyPool bodies,
             AnimalFactory factory,
             AnimalPopulation population,
             IPlayArea area,
             IRandom random) {
             _config = config;
+            _catalog = catalog;
             _bodies = bodies;
             _factory = factory;
             _population = population;
@@ -33,22 +38,28 @@ namespace ZooWorld.Gameplay.Animals {
         }
 
         public async UniTask StartAsync(CancellationToken cancellation) {
-            var isCancelled = false;
-            while (!isCancelled) {
-                isCancelled = await SpawnNextAsync(cancellation).SuppressCancellationThrow();
+            await SpawnEnabledAsync(cancellation).SuppressCancellationThrow();
+        }
+
+        private async UniTask SpawnEnabledAsync(CancellationToken cancellation) {
+            var animals = await _catalog.LoadAsync(cancellation);
+            var enabled = animals.Where(animal => animal.IsEnabled).ToArray();
+
+            while (enabled.Length > 0) {
+                await SpawnNextAsync(enabled, cancellation);
             }
         }
 
-        private async UniTask SpawnNextAsync(CancellationToken cancellation) {
-            var config = _random.NextItem(_config.Animals);
+        private async UniTask SpawnNextAsync(IReadOnlyList<IAnimalConfig> animals, CancellationToken cancellation) {
+            var config = _random.NextItem(animals);
             var interval = WaitIntervalAsync(cancellation);
             var loading = TryRentAsync(config.BodyKey, cancellation);
 
             await interval;
             var body = await loading;
+            var position = _random.NextPointInside(_area.Bounds);
 
             if (body != null) {
-                var position = _random.NextPointInside(_area.Bounds);
                 _population.Add(_factory.Create(config, body, position));
             }
         }

@@ -38,6 +38,7 @@ namespace ZooWorld.Bootstrap {
             builder.RegisterInstance<ISpawnConfig>(_config);
             builder.RegisterInstance(_camera);
             builder.Register<IPlayArea, CameraPlayArea>(Lifetime.Singleton);
+            builder.Register<IAnimalCatalog, AddressableAnimalCatalog>(Lifetime.Singleton);
             builder.Register<IBodyPrefabLoader, AddressableBodyLoader>(Lifetime.Singleton);
             builder.Register<AnimalBodyPool>(Lifetime.Singleton);
             builder.Register<AnimalFactory>(Lifetime.Singleton);

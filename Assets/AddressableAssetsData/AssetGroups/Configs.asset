@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Configs
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Configs
+  m_GUID: 6012b5cd7f95d544191ba8203ff03b32
+  m_SerializeEntries:
+  - m_GUID: 9e76d90d68c0f124e97d68de694bab43
+    m_Address: AnimalConfigs
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AnimalConfig
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3238ae7bd4f25ec48910f44cf7b488ed, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 7b2c5565822fae443a86fbd5a3852295, type: 2}
+    - {fileID: 11400000, guid: ce5786be0a518ae47a581b4eb206c302, type: 2}

@@ -3,8 +3,11 @@
     "rootNamespace": "ZooWorld.Tests.EditMode",
     "references": [
         "ZooWorld.Core",
+        "ZooWorld.Gameplay",
         "ZooWorld.UI",
         "VContainer",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

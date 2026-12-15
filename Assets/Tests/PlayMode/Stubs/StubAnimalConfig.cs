@@ -3,6 +3,7 @@ using ZooWorld.Gameplay.Configs;
 
 namespace ZooWorld.Tests.PlayMode.Stubs {
     public sealed class StubAnimalConfig : IAnimalConfig {
+        public bool IsEnabled { get; set; } = true;
         public FoodChainRole Role { get; }
         public string BodyKey { get; }
         public IMovementConfig Movement { get; }

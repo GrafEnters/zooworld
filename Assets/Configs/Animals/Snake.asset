@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b1961292df22a94b8a68b3796b9f0b8, type: 3}
   m_Name: Snake
   m_EditorClassIdentifier: ZooWorld.Gameplay::ZooWorld.Gameplay.Configs.AnimalConfig
+  _isEnabled: 1
   _role: 1
   _body:
     m_AssetGUID: 8e5ee86b62cca3a448223971c64536b5

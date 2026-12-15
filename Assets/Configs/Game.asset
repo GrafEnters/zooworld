@@ -16,6 +16,3 @@ MonoBehaviour:
   _spawnInterval:
     <Min>k__BackingField: 1
     <Max>k__BackingField: 2
-  _animals:
-  - {fileID: 11400000, guid: 6c78bcb50f2c58645aaac91f12bcca88, type: 2}
-  - {fileID: 11400000, guid: 8f717da80b7dc0e419671861c5a9aa39, type: 2}
