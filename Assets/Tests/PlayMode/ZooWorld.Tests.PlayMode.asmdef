@@ -1,0 +1,25 @@
+{
+    "name": "ZooWorld.Tests.PlayMode",
+    "rootNamespace": "ZooWorld.Tests.PlayMode",
+    "references": [
+        "ZooWorld.Core",
+        "ZooWorld.Gameplay",
+        "UniTask",
+        "VContainer",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

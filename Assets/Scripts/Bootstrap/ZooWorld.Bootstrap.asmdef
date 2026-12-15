@@ -1,0 +1,20 @@
+{
+    "name": "ZooWorld.Bootstrap",
+    "rootNamespace": "ZooWorld.Bootstrap",
+    "references": [
+        "ZooWorld.Core",
+        "ZooWorld.Gameplay",
+        "ZooWorld.UI",
+        "UniTask",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
