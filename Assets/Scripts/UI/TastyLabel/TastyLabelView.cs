@@ -1,9 +1,9 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using ZooWorld.Core.Animals;
-using ZooWorld.Tweening;
 
 namespace ZooWorld.UI.TastyLabel
 {
@@ -16,7 +16,10 @@ namespace ZooWorld.UI.TastyLabel
 
         public UniTask PlayAsync(IAnimal eater, Camera worldCamera, CancellationToken cancellation)
         {
-            return Tween.PlayAsync(_duration, progress => Render(progress, eater.Position, worldCamera), cancellation);
+            Render(0f, eater.Position, worldCamera);
+            return DOVirtual.Float(0f, 1f, _duration, progress => Render(progress, eater.Position, worldCamera))
+                .SetEase(Ease.Linear)
+                .ToUniTask(TweenCancelBehaviour.KillAndCancelAwait, cancellation);
         }
 
         private void Render(float progress, Vector3 eaterPosition, Camera worldCamera)

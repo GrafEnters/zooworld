@@ -28,9 +28,8 @@ Run tests with the editor closed:
 | Assembly | Responsibility | Depends on |
 | --- | --- | --- |
 | `ZooWorld.Core` | Rules and movement, no scene access | nothing |
-| `ZooWorld.Tweening` | Single seam for animation, to be replaced by DOTween | UniTask |
-| `ZooWorld.Gameplay` | Physics bodies, configs, spawning | Core, Tweening |
-| `ZooWorld.UI` | uGUI views and presenters | Core, Tweening |
+| `ZooWorld.Gameplay` | Physics bodies, configs, spawning | Core, UniTask, DOTween |
+| `ZooWorld.UI` | uGUI views and presenters | Core, UniTask, DOTween |
 | `ZooWorld.Bootstrap` | VContainer composition root | all of the above |
 
 Gameplay and UI do not know about each other.

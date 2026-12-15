@@ -1,7 +1,5 @@
-using System.Threading;
-using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
-using ZooWorld.Tweening;
 
 namespace ZooWorld.Gameplay.Presentation
 {
@@ -10,23 +8,17 @@ namespace ZooWorld.Gameplay.Presentation
         [SerializeField, Min(0.01f)] private float _duration = 0.3f;
         [SerializeField] private AnimationCurve _scale = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
-        private CancellationTokenSource _cancellation;
+        private Tween _pop;
 
         private void OnEnable()
         {
-            _cancellation = new CancellationTokenSource();
-            Tween.PlayAsync(_duration, Render, _cancellation.Token).Forget();
+            transform.localScale = Vector3.zero;
+            _pop = transform.DOScale(Vector3.one, _duration).SetEase(_scale);
         }
 
         private void OnDisable()
         {
-            _cancellation.Cancel();
-            _cancellation.Dispose();
-        }
-
-        private void Render(float progress)
-        {
-            transform.localScale = Vector3.one * _scale.Evaluate(progress);
+            _pop.Kill();
         }
     }
 }

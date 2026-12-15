@@ -3,7 +3,7 @@
     "rootNamespace": "ZooWorld.UI",
     "references": [
         "ZooWorld.Core",
-        "ZooWorld.Tweening",
+        "UniTask.DOTween",
         "UniTask",
         "VContainer",
         "Unity.TextMeshPro",

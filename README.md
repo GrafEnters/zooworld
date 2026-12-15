@@ -4,7 +4,7 @@ A small top-down Unity simulation: animals appear, wander, bump into each other 
 
 **[Play in the browser](https://grafenters.github.io/zooworld/)** · [Brief](Docs/Zoo%20world_2026.pdf)
 
-Unity 6000.6.0f1 · URP · VContainer · UniTask · uGUI
+Unity 6000.6.0f1 · URP · VContainer · UniTask · DOTween · uGUI
 
 ## Adding an animal
 
@@ -40,15 +40,12 @@ graph TD
     Bootstrap --> Core
     Gameplay --> Core
     UI --> Core
-    Gameplay --> Tweening
-    UI --> Tweening
 ```
 
 - **Core** holds the rules: food chain, movement, play area, randomness. No scene access.
 - **Gameplay** connects the rules to physics: bodies, pooling, spawning, configs.
 - **UI** shows what happened: presenters listen to `IFoodChainEvents`, views only draw.
 - **Bootstrap** is the VContainer composition root, `GameLifetimeScope`.
-- **Tweening** is the only place that animates over time, ready to be replaced by DOTween.
 
 Gameplay and UI do not reference each other. The death counter and the "Tasty!" label are independent subscribers to the same event.
 

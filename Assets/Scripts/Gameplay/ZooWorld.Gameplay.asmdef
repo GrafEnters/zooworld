@@ -3,7 +3,6 @@
     "rootNamespace": "ZooWorld.Gameplay",
     "references": [
         "ZooWorld.Core",
-        "ZooWorld.Tweening",
         "UniTask",
         "VContainer"
     ],
