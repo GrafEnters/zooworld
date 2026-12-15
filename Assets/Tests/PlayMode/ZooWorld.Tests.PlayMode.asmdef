@@ -4,6 +4,7 @@
     "references": [
         "ZooWorld.Core",
         "ZooWorld.Gameplay",
+        "ZooWorld.Bootstrap",
         "UniTask",
         "VContainer",
         "UnityEngine.TestRunner",
