@@ -50,6 +50,21 @@ namespace ZooWorld.Tests.PlayMode
             Assert.That(bodies, Has.All.Matches<AnimalBody>(IsNearArea));
         }
 
+        [Test]
+        public void Ground_ReachesScreenEdges([Values(22f / 9f, 20f, 50f)] float aspect)
+        {
+            _container.Resolve<Camera>().aspect = aspect;
+            var bounds = _container.Resolve<IPlayArea>().Bounds;
+
+            Assert.That(IsAboveGround(new Vector3(bounds.xMin, 1f, bounds.yMin)), Is.True);
+            Assert.That(IsAboveGround(new Vector3(bounds.xMax, 1f, bounds.yMax)), Is.True);
+        }
+
+        private static bool IsAboveGround(Vector3 position)
+        {
+            return Physics.Raycast(position, Vector3.down, 2f);
+        }
+
         private bool IsNearArea(AnimalBody body)
         {
             var bounds = _container.Resolve<IPlayArea>().Bounds;
