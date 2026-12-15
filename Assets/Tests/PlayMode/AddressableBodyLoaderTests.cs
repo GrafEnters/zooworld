@@ -6,33 +6,27 @@ using NUnit.Framework;
 using UnityEngine.TestTools;
 using ZooWorld.Gameplay.Animals;
 
-namespace ZooWorld.Tests.PlayMode
-{
-    public sealed class AddressableBodyLoaderTests
-    {
+namespace ZooWorld.Tests.PlayMode {
+    public sealed class AddressableBodyLoaderTests {
         private const string Frog = "Frog";
         private const string Missing = "Missing";
 
         private AddressableBodyLoader _loader;
 
         [SetUp]
-        public void SetUp()
-        {
+        public void SetUp() {
             _loader = new AddressableBodyLoader();
         }
 
         [TearDown]
-        public void TearDown()
-        {
+        public void TearDown() {
             LogAssert.ignoreFailingMessages = false;
             _loader.Dispose();
         }
 
         [UnityTest]
-        public IEnumerator Load_ReturnsPrefab()
-        {
-            return UniTask.ToCoroutine(async () =>
-            {
+        public IEnumerator Load_ReturnsPrefab() {
+            return UniTask.ToCoroutine(async () => {
                 var prefab = await _loader.LoadAsync(Frog, CancellationToken.None);
 
                 Assert.That(prefab.name, Is.EqualTo(Frog));
@@ -41,10 +35,8 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Unloaded_CanBeLoadedAgain()
-        {
-            return UniTask.ToCoroutine(async () =>
-            {
+        public IEnumerator Unloaded_CanBeLoadedAgain() {
+            return UniTask.ToCoroutine(async () => {
                 await _loader.LoadAsync(Frog, CancellationToken.None);
                 _loader.Unload(Frog);
 
@@ -55,10 +47,8 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator FailedLoad_ThrowsEveryTime()
-        {
-            return UniTask.ToCoroutine(async () =>
-            {
+        public IEnumerator FailedLoad_ThrowsEveryTime() {
+            return UniTask.ToCoroutine(async () => {
                 LogAssert.ignoreFailingMessages = true;
 
                 Assert.That(await FailsToLoad(Missing), Is.True);
@@ -66,15 +56,12 @@ namespace ZooWorld.Tests.PlayMode
             });
         }
 
-        private async UniTask<bool> FailsToLoad(string key)
-        {
-            try
-            {
+        private async UniTask<bool> FailsToLoad(string key) {
+            try {
                 await _loader.LoadAsync(key, CancellationToken.None);
                 return false;
             }
-            catch (Exception)
-            {
+            catch (Exception) {
                 return true;
             }
         }

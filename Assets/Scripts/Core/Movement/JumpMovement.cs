@@ -2,10 +2,8 @@ using UnityEngine;
 using ZooWorld.Core.Area;
 using ZooWorld.Core.Randomness;
 
-namespace ZooWorld.Core.Movement
-{
-    public sealed class JumpMovement : IMovement
-    {
+namespace ZooWorld.Core.Movement {
+    public sealed class JumpMovement : IMovement {
         private readonly JumpSettings _settings;
         private readonly float _gravity;
         private readonly IPlayArea _area;
@@ -13,8 +11,7 @@ namespace ZooWorld.Core.Movement
         private float _timeToJump;
         private float _timeToLanding;
 
-        public JumpMovement(JumpSettings settings, float gravity, IPlayArea area, IRandom random)
-        {
+        public JumpMovement(JumpSettings settings, float gravity, IPlayArea area, IRandom random) {
             _settings = settings;
             _gravity = gravity;
             _area = area;
@@ -22,14 +19,12 @@ namespace ZooWorld.Core.Movement
             _timeToJump = settings.Interval;
         }
 
-        public Vector3 NextVelocity(BodyState body, float deltaTime)
-        {
+        public Vector3 NextVelocity(BodyState body, float deltaTime) {
             var wasInAir = _timeToLanding > 0f;
             _timeToLanding -= deltaTime;
             _timeToJump -= deltaTime;
 
-            if (_timeToJump <= 0f)
-            {
+            if (_timeToJump <= 0f) {
                 return Jump(body.Position);
             }
 
@@ -37,8 +32,7 @@ namespace ZooWorld.Core.Movement
             return hasJustLanded ? new Vector3(0f, body.Velocity.y, 0f) : body.Velocity;
         }
 
-        private Vector3 Jump(Vector3 position)
-        {
+        private Vector3 Jump(Vector3 position) {
             _timeToJump += _settings.Interval;
             _timeToLanding = BallisticJump.AirTime(_settings.Height, _gravity);
 

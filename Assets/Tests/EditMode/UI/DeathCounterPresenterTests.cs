@@ -3,33 +3,28 @@ using ZooWorld.Core.FoodChain;
 using ZooWorld.Tests.EditMode.Fakes;
 using ZooWorld.UI.DeathCounter;
 
-namespace ZooWorld.Tests.EditMode.UI
-{
-    public sealed class DeathCounterPresenterTests
-    {
+namespace ZooWorld.Tests.EditMode.UI {
+    public sealed class DeathCounterPresenterTests {
         private FakeFoodChainEvents _events;
         private FakeDeathCounterView _view;
         private DeathCounterPresenter _presenter;
 
         [SetUp]
-        public void SetUp()
-        {
+        public void SetUp() {
             _events = new FakeFoodChainEvents();
             _view = new FakeDeathCounterView();
             _presenter = new DeathCounterPresenter(_events, _view);
         }
 
         [Test]
-        public void Start_ShowsZeroes()
-        {
+        public void Start_ShowsZeroes() {
             _presenter.Start();
 
             Assert.That(_view.Shown, Is.EqualTo(new DeathTally(0, 0)));
         }
 
         [Test]
-        public void Meals_AreCountedByRoleOfEatenAnimal()
-        {
+        public void Meals_AreCountedByRoleOfEatenAnimal() {
             _presenter.Start();
 
             _events.Raise(new Meal(TestAnimals.Predator(), TestAnimals.Prey()));
@@ -40,8 +35,7 @@ namespace ZooWorld.Tests.EditMode.UI
         }
 
         [Test]
-        public void AfterDispose_IgnoresMeals()
-        {
+        public void AfterDispose_IgnoresMeals() {
             _presenter.Start();
             _presenter.Dispose();
 

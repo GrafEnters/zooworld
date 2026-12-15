@@ -1,7 +1,5 @@
-namespace ZooWorld.Core.FoodChain
-{
-    public enum FoodChainRole
-    {
+namespace ZooWorld.Core.FoodChain {
+    public enum FoodChainRole {
         Prey,
         Predator
     }

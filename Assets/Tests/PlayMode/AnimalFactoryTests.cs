@@ -11,10 +11,8 @@ using ZooWorld.Gameplay.Animals;
 using ZooWorld.Gameplay.Configs;
 using ZooWorld.Tests.PlayMode.Stubs;
 
-namespace ZooWorld.Tests.PlayMode
-{
-    public sealed class AnimalFactoryTests
-    {
+namespace ZooWorld.Tests.PlayMode {
+    public sealed class AnimalFactoryTests {
         private const string BodyKey = "Body";
 
         private TestWorld _world;
@@ -23,8 +21,7 @@ namespace ZooWorld.Tests.PlayMode
         private AnimalPopulation _population;
 
         [SetUp]
-        public void SetUp()
-        {
+        public void SetUp() {
             _world = new TestWorld();
             _bodies = new AnimalBodyPool(new StubBodyLoader(_world.BodyPrefab));
             _factory = new AnimalFactory(_bodies, new StubPlayArea(), new SeededRandom(1));
@@ -32,14 +29,12 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [TearDown]
-        public void TearDown()
-        {
+        public void TearDown() {
             _world.Destroy();
         }
 
         [Test]
-        public void Create_UsesConfig()
-        {
+        public void Create_UsesConfig() {
             var animal = Create(Standing(FoodChainRole.Predator), Vector3.left);
 
             Assert.That(animal.Role, Is.EqualTo(FoodChainRole.Predator));
@@ -48,8 +43,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [Test]
-        public void DeadAnimal_ReturnsBodyForReuse()
-        {
+        public void DeadAnimal_ReturnsBodyForReuse() {
             var config = Standing(FoodChainRole.Prey);
             Create(config, Vector3.right * 5f);
             var former = Create(config, Vector3.zero);
@@ -62,8 +56,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator PredatorTouchesPrey_PreyDisappears()
-        {
+        public IEnumerator PredatorTouchesPrey_PreyDisappears() {
             var predator = Spawn(Standing(FoodChainRole.Predator), Vector3.zero);
             var prey = Spawn(Standing(FoodChainRole.Prey), Vector3.right * 1.5f);
             predator.Body.Velocity = Vector3.right * 5f;
@@ -77,8 +70,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator PreyTouchesPrey_PushesItAway()
-        {
+        public IEnumerator PreyTouchesPrey_PushesItAway() {
             var first = Spawn(Standing(FoodChainRole.Prey), Vector3.zero);
             var second = Spawn(Standing(FoodChainRole.Prey), Vector3.right * 1.5f);
             first.Body.Velocity = Vector3.right * 5f;
@@ -90,15 +82,13 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Jump_CoversFixedDistance()
-        {
+        public IEnumerator Jump_CoversFixedDistance() {
             var settings = new JumpSettings(3f, 1f, 2f);
             var movement = new StubMovementConfig((area, random) =>
                 new JumpMovement(settings, Physics.gravity.magnitude, area, random));
             var frog = Spawn(new StubAnimalConfig(FoodChainRole.Prey, BodyKey, movement), Vector3.zero);
 
-            for (var elapsed = 0f; elapsed < 3.5f; elapsed += Time.fixedDeltaTime)
-            {
+            for (var elapsed = 0f; elapsed < 3.5f; elapsed += Time.fixedDeltaTime) {
                 _population.Tick(Time.fixedDeltaTime);
                 yield return new WaitForFixedUpdate();
             }
@@ -107,21 +97,18 @@ namespace ZooWorld.Tests.PlayMode
             Assert.That(travelled, Is.EqualTo(3f).Within(0.2f));
         }
 
-        private Animal Spawn(IAnimalConfig config, Vector3 position)
-        {
+        private Animal Spawn(IAnimalConfig config, Vector3 position) {
             var animal = Create(config, position);
             _population.Add(animal);
             return animal;
         }
 
-        private Animal Create(IAnimalConfig config, Vector3 position)
-        {
+        private Animal Create(IAnimalConfig config, Vector3 position) {
             var body = _bodies.RentAsync(config.BodyKey, CancellationToken.None).GetAwaiter().GetResult();
             return _factory.Create(config, body, position);
         }
 
-        private static StubAnimalConfig Standing(FoodChainRole role)
-        {
+        private static StubAnimalConfig Standing(FoodChainRole role) {
             return new StubAnimalConfig(role, BodyKey, new StubMovementConfig((_, _) => new Still()));
         }
     }

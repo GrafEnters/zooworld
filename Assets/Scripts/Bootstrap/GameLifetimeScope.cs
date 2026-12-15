@@ -11,36 +11,30 @@ using ZooWorld.Gameplay.Configs;
 using ZooWorld.UI.DeathCounter;
 using ZooWorld.UI.TastyLabel;
 
-namespace ZooWorld.Bootstrap
-{
-    public sealed class GameLifetimeScope : LifetimeScope
-    {
+namespace ZooWorld.Bootstrap {
+    public sealed class GameLifetimeScope : LifetimeScope {
         [SerializeField] private GameConfig _config;
         [SerializeField] private Camera _camera;
         [SerializeField] private DeathCounterView _deathCounter;
         [SerializeField] private TastyLabelBoard _tastyLabels;
 
-        protected override void Configure(IContainerBuilder builder)
-        {
+        protected override void Configure(IContainerBuilder builder) {
             RegisterRandom(builder);
             RegisterFoodChain(builder);
             RegisterAnimals(builder);
             RegisterUI(builder);
         }
 
-        private void RegisterRandom(IContainerBuilder builder)
-        {
+        private void RegisterRandom(IContainerBuilder builder) {
             var root = new SeededRandom(_config.Seed);
             builder.Register<IRandom>(_ => root.Fork(), Lifetime.Transient);
         }
 
-        private static void RegisterFoodChain(IContainerBuilder builder)
-        {
+        private static void RegisterFoodChain(IContainerBuilder builder) {
             builder.Register<EncounterResolver>(Lifetime.Singleton).AsSelf().As<IFoodChainEvents>();
         }
 
-        private void RegisterAnimals(IContainerBuilder builder)
-        {
+        private void RegisterAnimals(IContainerBuilder builder) {
             builder.RegisterInstance<ISpawnConfig>(_config);
             builder.RegisterInstance(_camera);
             builder.Register<IPlayArea, CameraPlayArea>(Lifetime.Singleton);
@@ -52,8 +46,7 @@ namespace ZooWorld.Bootstrap
             builder.RegisterEntryPoint<AnimalSimulation>();
         }
 
-        private void RegisterUI(IContainerBuilder builder)
-        {
+        private void RegisterUI(IContainerBuilder builder) {
             builder.RegisterInstance<IDeathCounterView>(_deathCounter);
             builder.RegisterInstance<ITastyLabelBoard>(_tastyLabels);
             builder.RegisterEntryPoint<DeathCounterPresenter>();

@@ -1,13 +1,10 @@
 using NUnit.Framework;
 using ZooWorld.Core.FoodChain;
 
-namespace ZooWorld.Tests.EditMode.FoodChain
-{
-    public sealed class DeathTallyTests
-    {
+namespace ZooWorld.Tests.EditMode.FoodChain {
+    public sealed class DeathTallyTests {
         [Test]
-        public void Add_CountsRolesSeparately()
-        {
+        public void Add_CountsRolesSeparately() {
             var tally = default(DeathTally)
                 .Add(FoodChainRole.Prey)
                 .Add(FoodChainRole.Predator)
@@ -17,8 +14,7 @@ namespace ZooWorld.Tests.EditMode.FoodChain
         }
 
         [Test]
-        public void Add_LeavesOriginalUnchanged()
-        {
+        public void Add_LeavesOriginalUnchanged() {
             var original = new DeathTally(3, 4);
 
             original.Add(FoodChainRole.Prey);

@@ -4,25 +4,21 @@ using ZooWorld.Core.Animals;
 using ZooWorld.Core.FoodChain;
 using ZooWorld.Tests.EditMode.Fakes;
 
-namespace ZooWorld.Tests.EditMode.Animals
-{
-    public sealed class AnimalTests
-    {
+namespace ZooWorld.Tests.EditMode.Animals {
+    public sealed class AnimalTests {
         private FakeAnimalBody _body;
         private FakeMovement _movement;
         private Animal _animal;
 
         [SetUp]
-        public void SetUp()
-        {
+        public void SetUp() {
             _body = new FakeAnimalBody { Position = Vector3.right, Velocity = Vector3.forward };
             _movement = new FakeMovement { Result = Vector3.up };
             _animal = new Animal(FoodChainRole.Prey, _body, _movement);
         }
 
         [Test]
-        public void NewAnimal_IsAliveAndExposesItsParts()
-        {
+        public void NewAnimal_IsAliveAndExposesItsParts() {
             Assert.That(_animal.IsAlive, Is.True);
             Assert.That(_animal.Role, Is.EqualTo(FoodChainRole.Prey));
             Assert.That(_animal.Body, Is.SameAs(_body));
@@ -30,8 +26,7 @@ namespace ZooWorld.Tests.EditMode.Animals
         }
 
         [Test]
-        public void Tick_AppliesMovementToBody()
-        {
+        public void Tick_AppliesMovementToBody() {
             _animal.Tick(0.02f);
 
             Assert.That(_movement.LastBody.Position, Is.EqualTo(Vector3.right));
@@ -41,8 +36,7 @@ namespace ZooWorld.Tests.EditMode.Animals
         }
 
         [Test]
-        public void Die_RaisesDiedOnce()
-        {
+        public void Die_RaisesDiedOnce() {
             var deaths = 0;
             _animal.Died += _ => deaths++;
 
@@ -54,8 +48,7 @@ namespace ZooWorld.Tests.EditMode.Animals
         }
 
         [Test]
-        public void DeadAnimal_KeepsPlaceOfDeathWhenBodyIsReused()
-        {
+        public void DeadAnimal_KeepsPlaceOfDeathWhenBodyIsReused() {
             _animal.Die();
             _body.Position = Vector3.back;
 

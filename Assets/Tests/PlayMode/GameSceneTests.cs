@@ -9,26 +9,22 @@ using ZooWorld.Core.Area;
 using ZooWorld.Core.FoodChain;
 using ZooWorld.Gameplay.Animals;
 
-namespace ZooWorld.Tests.PlayMode
-{
-    public sealed class GameSceneTests
-    {
+namespace ZooWorld.Tests.PlayMode {
+    public sealed class GameSceneTests {
         private const float GameSeconds = 60f;
         private const float AllowedOvershoot = 4f;
 
         private IObjectResolver _container;
 
         [UnitySetUp]
-        public IEnumerator SetUp()
-        {
+        public IEnumerator SetUp() {
             yield return SceneManager.LoadSceneAsync("Game");
             _container = Object.FindAnyObjectByType<GameLifetimeScope>().Container;
             Time.timeScale = 10f;
         }
 
         [UnityTearDown]
-        public IEnumerator TearDown()
-        {
+        public IEnumerator TearDown() {
             Time.timeScale = 1f;
             var empty = SceneManager.CreateScene("Empty");
             var game = SceneManager.GetActiveScene();
@@ -37,8 +33,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator AnimalsAppearEatEachOtherAndStayOnScreen()
-        {
+        public IEnumerator AnimalsAppearEatEachOtherAndStayOnScreen() {
             var meals = 0;
             _container.Resolve<IFoodChainEvents>().AnimalEaten += _ => meals++;
 
@@ -51,8 +46,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [Test]
-        public void Ground_ReachesScreenEdges([Values(22f / 9f, 20f, 50f)] float aspect)
-        {
+        public void Ground_ReachesScreenEdges([Values(22f / 9f, 20f, 50f)] float aspect) {
             _container.Resolve<Camera>().aspect = aspect;
             var bounds = _container.Resolve<IPlayArea>().Bounds;
 
@@ -60,13 +54,11 @@ namespace ZooWorld.Tests.PlayMode
             Assert.That(IsAboveGround(new Vector3(bounds.xMax, 1f, bounds.yMax)), Is.True);
         }
 
-        private static bool IsAboveGround(Vector3 position)
-        {
+        private static bool IsAboveGround(Vector3 position) {
             return Physics.Raycast(position, Vector3.down, 2f);
         }
 
-        private bool IsNearArea(AnimalBody body)
-        {
+        private bool IsNearArea(AnimalBody body) {
             var bounds = _container.Resolve<IPlayArea>().Bounds;
             var position = body.Position;
             return position.x > bounds.xMin - AllowedOvershoot && position.x < bounds.xMax + AllowedOvershoot

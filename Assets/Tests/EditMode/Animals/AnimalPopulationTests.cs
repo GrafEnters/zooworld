@@ -4,21 +4,17 @@ using ZooWorld.Core.Animals;
 using ZooWorld.Core.FoodChain;
 using ZooWorld.Tests.EditMode.Fakes;
 
-namespace ZooWorld.Tests.EditMode.Animals
-{
-    public sealed class AnimalPopulationTests
-    {
+namespace ZooWorld.Tests.EditMode.Animals {
+    public sealed class AnimalPopulationTests {
         private AnimalPopulation _population;
 
         [SetUp]
-        public void SetUp()
-        {
+        public void SetUp() {
             _population = new AnimalPopulation(new EncounterResolver(new FakeRandom(0f)));
         }
 
         [Test]
-        public void Add_IncreasesCount()
-        {
+        public void Add_IncreasesCount() {
             _population.Add(TestAnimals.Prey());
             _population.Add(TestAnimals.Predator());
 
@@ -26,8 +22,7 @@ namespace ZooWorld.Tests.EditMode.Animals
         }
 
         [Test]
-        public void Tick_MovesEveryAnimal()
-        {
+        public void Tick_MovesEveryAnimal() {
             var first = AddMoving(Vector3.left);
             var second = AddMoving(Vector3.right);
 
@@ -38,8 +33,7 @@ namespace ZooWorld.Tests.EditMode.Animals
         }
 
         [Test]
-        public void BodiesCollide_AnimalsMeet()
-        {
+        public void BodiesCollide_AnimalsMeet() {
             var predator = TestAnimals.Predator();
             var prey = TestAnimals.Prey();
             _population.Add(predator);
@@ -52,8 +46,7 @@ namespace ZooWorld.Tests.EditMode.Animals
         }
 
         [Test]
-        public void DeadAnimal_IsForgotten()
-        {
+        public void DeadAnimal_IsForgotten() {
             var prey = TestAnimals.Prey();
             _population.Add(prey);
 
@@ -64,8 +57,7 @@ namespace ZooWorld.Tests.EditMode.Animals
         }
 
         [Test]
-        public void ReusedBody_BelongsToNewAnimal()
-        {
+        public void ReusedBody_BelongsToNewAnimal() {
             var body = new FakeAnimalBody();
             var former = new Animal(FoodChainRole.Prey, body, new FakeMovement());
             _population.Add(former);
@@ -82,8 +74,7 @@ namespace ZooWorld.Tests.EditMode.Animals
         }
 
         [Test]
-        public void CollisionWithUnknownBody_IsIgnored()
-        {
+        public void CollisionWithUnknownBody_IsIgnored() {
             var prey = TestAnimals.Prey();
             _population.Add(prey);
 
@@ -92,8 +83,7 @@ namespace ZooWorld.Tests.EditMode.Animals
             Assert.That(prey.IsAlive, Is.True);
         }
 
-        private FakeAnimalBody AddMoving(Vector3 velocity)
-        {
+        private FakeAnimalBody AddMoving(Vector3 velocity) {
             var body = new FakeAnimalBody();
             _population.Add(new Animal(FoodChainRole.Prey, body, new FakeMovement { Result = velocity }));
             return body;

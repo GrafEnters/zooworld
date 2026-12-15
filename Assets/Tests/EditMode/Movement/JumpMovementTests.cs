@@ -4,10 +4,8 @@ using ZooWorld.Core.Movement;
 using ZooWorld.Core.Randomness;
 using ZooWorld.Tests.EditMode.Fakes;
 
-namespace ZooWorld.Tests.EditMode.Movement
-{
-    public sealed class JumpMovementTests
-    {
+namespace ZooWorld.Tests.EditMode.Movement {
+    public sealed class JumpMovementTests {
         private const float Tolerance = 0.001f;
         private const float Gravity = 8f;
         private const float Step = 0.25f;
@@ -15,19 +13,16 @@ namespace ZooWorld.Tests.EditMode.Movement
         private static readonly Vector3 Knock = new(1f, -2f, 3f);
 
         [Test]
-        public void BeforeInterval_LeavesVelocityToPhysics()
-        {
+        public void BeforeInterval_LeavesVelocityToPhysics() {
             var movement = CreateMovement();
 
-            for (var elapsed = Step; elapsed < 2f; elapsed += Step)
-            {
+            for (var elapsed = Step; elapsed < 2f; elapsed += Step) {
                 Assert.That(movement.NextVelocity(new BodyState(Vector3.zero, Knock), Step), Is.EqualTo(Knock));
             }
         }
 
         [Test]
-        public void AfterInterval_LaunchesForFixedDistance()
-        {
+        public void AfterInterval_LaunchesForFixedDistance() {
             var movement = CreateMovement();
             Skip(movement, 2f - Step);
 
@@ -38,15 +33,12 @@ namespace ZooWorld.Tests.EditMode.Movement
         }
 
         [Test]
-        public void Jumps_RepeatEveryInterval()
-        {
+        public void Jumps_RepeatEveryInterval() {
             var movement = CreateMovement();
             var jumps = 0;
 
-            for (var elapsed = Step; elapsed <= 8f; elapsed += Step)
-            {
-                if (movement.NextVelocity(default, Step).y > 0f)
-                {
+            for (var elapsed = Step; elapsed <= 8f; elapsed += Step) {
+                if (movement.NextVelocity(default, Step).y > 0f) {
                     jumps++;
                 }
             }
@@ -55,8 +47,7 @@ namespace ZooWorld.Tests.EditMode.Movement
         }
 
         [Test]
-        public void AfterAirTime_StopsSlidingOnce()
-        {
+        public void AfterAirTime_StopsSlidingOnce() {
             var movement = CreateMovement();
             Skip(movement, 2f);
             Skip(movement, 1f - Step);
@@ -69,20 +60,17 @@ namespace ZooWorld.Tests.EditMode.Movement
         }
 
         [Test]
-        public void OutsideArea_AlwaysJumpsBackInside()
-        {
+        public void OutsideArea_AlwaysJumpsBackInside() {
             var movement = CreateMovement();
             var outside = new BodyState(new Vector3(11f, 0f, 0f), Vector3.zero);
 
-            for (var elapsed = Step; elapsed <= 40f; elapsed += Step)
-            {
+            for (var elapsed = Step; elapsed <= 40f; elapsed += Step) {
                 Assert.That(movement.NextVelocity(outside, Step).x, Is.LessThanOrEqualTo(0f));
             }
         }
 
         [Test]
-        public void Directions_VaryBetweenJumps()
-        {
+        public void Directions_VaryBetweenJumps() {
             var movement = CreateMovement();
             Skip(movement, 2f - Step);
             var first = movement.NextVelocity(default, Step);
@@ -92,15 +80,12 @@ namespace ZooWorld.Tests.EditMode.Movement
             Assert.That(Vector3.Distance(first, second), Is.GreaterThan(Tolerance));
         }
 
-        private static JumpMovement CreateMovement()
-        {
+        private static JumpMovement CreateMovement() {
             return new JumpMovement(Settings, Gravity, new FakePlayArea(), new SeededRandom(1));
         }
 
-        private static void Skip(IMovement movement, float duration)
-        {
-            for (var elapsed = Step; elapsed <= duration; elapsed += Step)
-            {
+        private static void Skip(IMovement movement, float duration) {
+            for (var elapsed = Step; elapsed <= duration; elapsed += Step) {
                 movement.NextVelocity(default, Step);
             }
         }

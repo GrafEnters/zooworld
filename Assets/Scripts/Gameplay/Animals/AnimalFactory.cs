@@ -4,23 +4,19 @@ using ZooWorld.Core.Area;
 using ZooWorld.Core.Randomness;
 using ZooWorld.Gameplay.Configs;
 
-namespace ZooWorld.Gameplay.Animals
-{
-    public sealed class AnimalFactory
-    {
+namespace ZooWorld.Gameplay.Animals {
+    public sealed class AnimalFactory {
         private readonly AnimalBodyPool _bodies;
         private readonly IPlayArea _area;
         private readonly IRandom _random;
 
-        public AnimalFactory(AnimalBodyPool bodies, IPlayArea area, IRandom random)
-        {
+        public AnimalFactory(AnimalBodyPool bodies, IPlayArea area, IRandom random) {
             _bodies = bodies;
             _area = area;
             _random = random;
         }
 
-        public Animal Create(IAnimalConfig config, AnimalBody body, Vector3 position)
-        {
+        public Animal Create(IAnimalConfig config, AnimalBody body, Vector3 position) {
             body.AppearAt(position);
             var movement = config.Movement.Create(_area, _random.Fork());
             var animal = new Animal(config.Role, body, movement);

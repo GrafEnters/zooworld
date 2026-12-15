@@ -11,10 +11,8 @@ using ZooWorld.Core.Randomness;
 using ZooWorld.Gameplay.Animals;
 using ZooWorld.Tests.PlayMode.Stubs;
 
-namespace ZooWorld.Tests.PlayMode
-{
-    public sealed class AnimalSpawnerTests
-    {
+namespace ZooWorld.Tests.PlayMode {
+    public sealed class AnimalSpawnerTests {
         private const string BodyKey = "Body";
 
         private TestWorld _world;
@@ -23,8 +21,7 @@ namespace ZooWorld.Tests.PlayMode
         private CancellationTokenSource _cancellation;
 
         [SetUp]
-        public void SetUp()
-        {
+        public void SetUp() {
             _world = new TestWorld();
             _loader = new StubBodyLoader(_world.BodyPrefab);
             _population = new AnimalPopulation(new EncounterResolver(new SeededRandom(1)));
@@ -32,16 +29,14 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [TearDown]
-        public void TearDown()
-        {
+        public void TearDown() {
             _cancellation.Cancel();
             _cancellation.Dispose();
             _world.Destroy();
         }
 
         [UnityTest]
-        public IEnumerator Animals_AppearOneByOneAtIntervals()
-        {
+        public IEnumerator Animals_AppearOneByOneAtIntervals() {
             StartSpawning();
             Assert.That(_population.Count, Is.Zero);
 
@@ -53,8 +48,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator AfterCancellation_NobodyAppears()
-        {
+        public IEnumerator AfterCancellation_NobodyAppears() {
             StartSpawning();
             yield return new WaitForSeconds(0.3f);
             _cancellation.Cancel();
@@ -65,8 +59,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Loading_HappensWhileWaiting()
-        {
+        public IEnumerator Loading_HappensWhileWaiting() {
             _loader.Seconds = 0.1f;
             StartSpawning();
             Assert.That(_loader.Loaded, Is.EqualTo(new[] { BodyKey }));
@@ -78,8 +71,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator SlowLoading_PostponesAppearance()
-        {
+        public IEnumerator SlowLoading_PostponesAppearance() {
             _loader.Seconds = 0.5f;
             StartSpawning();
 
@@ -91,8 +83,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator FailedLoading_SkipsOnlyOneAnimal()
-        {
+        public IEnumerator FailedLoading_SkipsOnlyOneAnimal() {
             _loader.FailuresLeft = 1;
             LogAssert.Expect(LogType.Exception, new Regex("No connection"));
             StartSpawning();
@@ -107,8 +98,7 @@ namespace ZooWorld.Tests.PlayMode
             Assert.That(_population.Count, Is.EqualTo(1));
         }
 
-        private void StartSpawning()
-        {
+        private void StartSpawning() {
             var bodies = new AnimalBodyPool(_loader);
             var area = new StubPlayArea();
             var prey = new StubAnimalConfig(

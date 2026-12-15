@@ -1,15 +1,11 @@
 using UnityEngine;
 
-namespace ZooWorld.Core.Area
-{
-    public static class AreaBoundary
-    {
+namespace ZooWorld.Core.Area {
+    public static class AreaBoundary {
         private const float MinInwardShare = 0.25f;
 
-        public static Vector3 TurnInside(Vector3 position, Vector3 direction, Rect bounds)
-        {
-            if (bounds.Contains(new Vector2(position.x, position.z)))
-            {
+        public static Vector3 TurnInside(Vector3 position, Vector3 direction, Rect bounds) {
+            if (bounds.Contains(new Vector2(position.x, position.z))) {
                 return direction;
             }
 
@@ -18,12 +14,10 @@ namespace ZooWorld.Core.Area
             return new Vector3(x, 0f, z).normalized;
         }
 
-        private static float TurnAxisInside(float position, float direction, float min, float max)
-        {
+        private static float TurnAxisInside(float position, float direction, float min, float max) {
             var inwardShare = Mathf.Max(Mathf.Abs(direction), MinInwardShare);
 
-            if (position < min)
-            {
+            if (position < min) {
                 return inwardShare;
             }
 

@@ -4,10 +4,8 @@ using UnityEngine;
 using ZooWorld.Gameplay.Animals;
 using ZooWorld.Tests.PlayMode.Stubs;
 
-namespace ZooWorld.Tests.PlayMode
-{
-    public sealed class AnimalBodyPoolTests
-    {
+namespace ZooWorld.Tests.PlayMode {
+    public sealed class AnimalBodyPoolTests {
         private const string Frog = "Frog";
         private const string Snake = "Snake";
 
@@ -16,28 +14,24 @@ namespace ZooWorld.Tests.PlayMode
         private AnimalBodyPool _pool;
 
         [SetUp]
-        public void SetUp()
-        {
+        public void SetUp() {
             _world = new TestWorld();
             _loader = new StubBodyLoader(_world.BodyPrefab);
             _pool = new AnimalBodyPool(_loader);
         }
 
         [TearDown]
-        public void TearDown()
-        {
+        public void TearDown() {
             _world.Destroy();
         }
 
         [Test]
-        public void NothingRented_NothingLoaded()
-        {
+        public void NothingRented_NothingLoaded() {
             Assert.That(_loader.Loaded, Is.Empty);
         }
 
         [Test]
-        public void RentedBody_IsHiddenUntilItAppears()
-        {
+        public void RentedBody_IsHiddenUntilItAppears() {
             var body = Rent(Frog);
             Assert.That(body.gameObject.activeSelf, Is.False);
 
@@ -48,16 +42,14 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [Test]
-        public void ActivePrefab_IsRentedHidden()
-        {
+        public void ActivePrefab_IsRentedHidden() {
             _world.BodyPrefab.gameObject.SetActive(true);
 
             Assert.That(Rent(Frog).gameObject.activeSelf, Is.False);
         }
 
         [Test]
-        public void SameAnimal_IsLoadedOnce()
-        {
+        public void SameAnimal_IsLoadedOnce() {
             var first = Rent(Frog);
             var second = Rent(Frog);
 
@@ -66,8 +58,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [Test]
-        public void ReturnedBody_IsReusedAtRest()
-        {
+        public void ReturnedBody_IsReusedAtRest() {
             Rent(Frog);
             var body = Rent(Frog);
             body.AppearAt(Vector3.zero);
@@ -84,8 +75,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [Test]
-        public void WhileOneIsLeft_AnimalStaysLoaded()
-        {
+        public void WhileOneIsLeft_AnimalStaysLoaded() {
             Rent(Frog);
             var second = Rent(Frog);
 
@@ -95,8 +85,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [Test]
-        public void LastReturned_UnloadsOnlyThatAnimal()
-        {
+        public void LastReturned_UnloadsOnlyThatAnimal() {
             var frog = Rent(Frog);
             Rent(Snake);
 
@@ -106,8 +95,7 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [Test]
-        public void RentedAfterUnload_IsLoadedAgain()
-        {
+        public void RentedAfterUnload_IsLoadedAgain() {
             var former = Rent(Frog);
             _pool.Return(Frog, former);
 
@@ -118,16 +106,14 @@ namespace ZooWorld.Tests.PlayMode
         }
 
         [Test]
-        public void FailedLoad_CanBeRetried()
-        {
+        public void FailedLoad_CanBeRetried() {
             _loader.FailuresLeft = 1;
             Assert.That(() => Rent(Frog), Throws.InvalidOperationException);
 
             Assert.That(Rent(Frog), Is.Not.Null);
         }
 
-        private AnimalBody Rent(string key)
-        {
+        private AnimalBody Rent(string key) {
             return _pool.RentAsync(key, CancellationToken.None).GetAwaiter().GetResult();
         }
     }

@@ -1,33 +1,27 @@
 using UnityEngine;
 using ZooWorld.Gameplay.Animals;
 
-namespace ZooWorld.Tests.PlayMode.Stubs
-{
-    public sealed class TestWorld
-    {
+namespace ZooWorld.Tests.PlayMode.Stubs {
+    public sealed class TestWorld {
         private const float BodyRadius = 0.5f;
         private readonly GameObject _root = new("TestWorld");
 
         public AnimalBody BodyPrefab { get; }
 
-        public TestWorld()
-        {
+        public TestWorld() {
             BodyPrefab = CreateBodyPrefab();
             CreateGround();
         }
 
-        public void Destroy()
-        {
-            foreach (var body in Object.FindObjectsByType<AnimalBody>(FindObjectsInactive.Include))
-            {
+        public void Destroy() {
+            foreach (var body in Object.FindObjectsByType<AnimalBody>(FindObjectsInactive.Include)) {
                 Object.Destroy(body.gameObject);
             }
 
             Object.Destroy(_root);
         }
 
-        private AnimalBody CreateBodyPrefab()
-        {
+        private AnimalBody CreateBodyPrefab() {
             var body = new GameObject("BodyPrefab");
             body.SetActive(false);
             body.transform.SetParent(_root.transform);
@@ -36,8 +30,7 @@ namespace ZooWorld.Tests.PlayMode.Stubs
             return body.AddComponent<AnimalBody>();
         }
 
-        private void CreateGround()
-        {
+        private void CreateGround() {
             var ground = new GameObject("Ground");
             ground.transform.SetParent(_root.transform);
             ground.transform.position = Vector3.down * (BodyRadius + 0.5f);

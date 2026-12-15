@@ -16,6 +16,7 @@ Run tests with the editor closed:
 ## Code
 
 - No comments. Names and structure explain the code.
+- The opening brace stays on the same line. `else`, `catch` and `finally` start a new one.
 - One class, struct, interface or enum per file, 500 lines at most.
 - Prefer pure functions. Time and randomness are passed in, side effects stay at the Unity boundary.
 - Prefer composition to inheritance.

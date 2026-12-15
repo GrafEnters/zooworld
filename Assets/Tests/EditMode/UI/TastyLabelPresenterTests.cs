@@ -3,13 +3,10 @@ using ZooWorld.Core.FoodChain;
 using ZooWorld.Tests.EditMode.Fakes;
 using ZooWorld.UI.TastyLabel;
 
-namespace ZooWorld.Tests.EditMode.UI
-{
-    public sealed class TastyLabelPresenterTests
-    {
+namespace ZooWorld.Tests.EditMode.UI {
+    public sealed class TastyLabelPresenterTests {
         [Test]
-        public void Meal_ShowsLabelUnderEater()
-        {
+        public void Meal_ShowsLabelUnderEater() {
             var events = new FakeFoodChainEvents();
             var board = new FakeTastyLabelBoard();
             var predator = TestAnimals.Predator();
@@ -21,8 +18,7 @@ namespace ZooWorld.Tests.EditMode.UI
         }
 
         [Test]
-        public void AfterDispose_IgnoresMeals()
-        {
+        public void AfterDispose_IgnoresMeals() {
             var events = new FakeFoodChainEvents();
             var board = new FakeTastyLabelBoard();
             var presenter = new TastyLabelPresenter(events, board);
