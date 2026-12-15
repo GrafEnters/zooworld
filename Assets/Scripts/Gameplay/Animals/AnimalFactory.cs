@@ -19,12 +19,12 @@ namespace ZooWorld.Gameplay.Animals
             _random = random;
         }
 
-        public Animal Create(IAnimalConfig config, Vector3 position)
+        public Animal Create(IAnimalConfig config, AnimalBody body, Vector3 position)
         {
-            var body = _bodies.Get(config.BodyPrefab, position);
+            body.AppearAt(position);
             var movement = config.Movement.Create(_area, _random.Fork());
             var animal = new Animal(config.Role, body, movement);
-            animal.Died += _ => _bodies.Release(config.BodyPrefab, body);
+            animal.Died += _ => _bodies.Return(config.BodyKey, body);
             return animal;
         }
     }

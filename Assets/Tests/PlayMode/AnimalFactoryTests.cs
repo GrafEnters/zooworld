@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Threading;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -14,7 +15,10 @@ namespace ZooWorld.Tests.PlayMode
 {
     public sealed class AnimalFactoryTests
     {
+        private const string BodyKey = "Body";
+
         private TestWorld _world;
+        private AnimalBodyPool _bodies;
         private AnimalFactory _factory;
         private AnimalPopulation _population;
 
@@ -22,7 +26,8 @@ namespace ZooWorld.Tests.PlayMode
         public void SetUp()
         {
             _world = new TestWorld();
-            _factory = new AnimalFactory(new AnimalBodyPool(), new StubPlayArea(), new SeededRandom(1));
+            _bodies = new AnimalBodyPool(new StubBodyLoader(_world.BodyPrefab));
+            _factory = new AnimalFactory(_bodies, new StubPlayArea(), new SeededRandom(1));
             _population = new AnimalPopulation(new EncounterResolver(new SeededRandom(2)));
         }
 
@@ -35,20 +40,22 @@ namespace ZooWorld.Tests.PlayMode
         [Test]
         public void Create_UsesConfig()
         {
-            var animal = _factory.Create(Standing(FoodChainRole.Predator), Vector3.left);
+            var animal = Create(Standing(FoodChainRole.Predator), Vector3.left);
 
             Assert.That(animal.Role, Is.EqualTo(FoodChainRole.Predator));
             Assert.That(animal.Position, Is.EqualTo(Vector3.left));
+            Assert.That(((AnimalBody)animal.Body).gameObject.activeSelf, Is.True);
         }
 
         [Test]
         public void DeadAnimal_ReturnsBodyForReuse()
         {
             var config = Standing(FoodChainRole.Prey);
-            var former = _factory.Create(config, Vector3.zero);
+            Create(config, Vector3.right * 5f);
+            var former = Create(config, Vector3.zero);
             former.Die();
 
-            var current = _factory.Create(config, Vector3.zero);
+            var current = Create(config, Vector3.zero);
 
             Assert.That(current, Is.Not.SameAs(former));
             Assert.That(current.Body, Is.SameAs(former.Body));
@@ -88,7 +95,7 @@ namespace ZooWorld.Tests.PlayMode
             var settings = new JumpSettings(3f, 1f, 2f);
             var movement = new StubMovementConfig((area, random) =>
                 new JumpMovement(settings, Physics.gravity.magnitude, area, random));
-            var frog = Spawn(new StubAnimalConfig(FoodChainRole.Prey, _world.BodyPrefab, movement), Vector3.zero);
+            var frog = Spawn(new StubAnimalConfig(FoodChainRole.Prey, BodyKey, movement), Vector3.zero);
 
             for (var elapsed = 0f; elapsed < 3.5f; elapsed += Time.fixedDeltaTime)
             {
@@ -102,14 +109,20 @@ namespace ZooWorld.Tests.PlayMode
 
         private Animal Spawn(IAnimalConfig config, Vector3 position)
         {
-            var animal = _factory.Create(config, position);
+            var animal = Create(config, position);
             _population.Add(animal);
             return animal;
         }
 
-        private StubAnimalConfig Standing(FoodChainRole role)
+        private Animal Create(IAnimalConfig config, Vector3 position)
         {
-            return new StubAnimalConfig(role, _world.BodyPrefab, new StubMovementConfig((_, _) => new Still()));
+            var body = _bodies.RentAsync(config.BodyKey, CancellationToken.None).GetAwaiter().GetResult();
+            return _factory.Create(config, body, position);
+        }
+
+        private static StubAnimalConfig Standing(FoodChainRole role)
+        {
+            return new StubAnimalConfig(role, BodyKey, new StubMovementConfig((_, _) => new Still()));
         }
     }
 }

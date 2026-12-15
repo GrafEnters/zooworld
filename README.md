@@ -4,7 +4,7 @@ A small top-down Unity simulation: animals appear, wander, bump into each other 
 
 **[Play in the browser](https://grafenters.github.io/zooworld/)** · [Brief](Docs/Zoo%20world_2026.pdf)
 
-Unity 6000.6.0f1 · URP · VContainer · UniTask · DOTween · uGUI
+Unity 6000.6.0f1 · URP · VContainer · UniTask · Addressables · DOTween · uGUI
 
 ## Adding an animal
 
@@ -17,7 +17,7 @@ Most animals need no code. An animal is a combination of three independent parts
 | Movement | `MovementConfig` | How does it move? |
 
 1. Create a variant of `Assets/Prefabs/Animals/Animal.prefab` and add a model and a collider.
-2. Create a config with **Create → Zoo World → Animal** and pick a role, the prefab and a movement.
+2. Create a config with **Create → Zoo World → Animal** and pick a role, the prefab and a movement. The prefab becomes addressable when it is assigned.
 3. Add it to `Assets/Configs/Game.asset`.
 
 A new way of moving takes two classes: an `IMovement` with the logic and a `MovementConfig` that creates it. Nothing existing changes.
@@ -30,6 +30,12 @@ public interface IMovement
 ```
 
 A movement only answers "what should the velocity be now?". It never touches a Rigidbody, so it is tested without a scene.
+
+### Memory
+
+Configs hold addressable references, so a thousand species do not mean a thousand prefabs in memory. The next animal is loaded during the pause before it appears. When the last one of a species dies, its prefab is unloaded.
+
+Every animal is packed into its own bundle. Materials and shaders used by several animals belong to the `Shared` group, so they are not duplicated.
 
 ## Structure
 

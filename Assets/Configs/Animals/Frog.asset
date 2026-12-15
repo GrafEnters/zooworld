@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: Frog
   m_EditorClassIdentifier: ZooWorld.Gameplay::ZooWorld.Gameplay.Configs.AnimalConfig
   _role: 0
-  _bodyPrefab: {fileID: 5251675702972138906, guid: 72c57130300781f48992b660fa7ee6cf, type: 3}
+  _body:
+    m_AssetGUID: 72c57130300781f48992b660fa7ee6cf
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
   _movement: {fileID: 11400000, guid: 68111477219525d46addee89a47655f9, type: 2}

@@ -28,7 +28,7 @@ Run tests with the editor closed:
 | Assembly | Responsibility | Depends on |
 | --- | --- | --- |
 | `ZooWorld.Core` | Rules and movement, no scene access | nothing |
-| `ZooWorld.Gameplay` | Physics bodies, configs, spawning | Core, UniTask, DOTween |
+| `ZooWorld.Gameplay` | Physics bodies, configs, spawning | Core, UniTask, Addressables, DOTween |
 | `ZooWorld.UI` | uGUI views and presenters | Core, UniTask, DOTween |
 | `ZooWorld.Bootstrap` | VContainer composition root | all of the above |
 

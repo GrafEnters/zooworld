@@ -1,5 +1,4 @@
 using ZooWorld.Core.FoodChain;
-using ZooWorld.Gameplay.Animals;
 using ZooWorld.Gameplay.Configs;
 
 namespace ZooWorld.Tests.PlayMode.Stubs
@@ -7,13 +6,13 @@ namespace ZooWorld.Tests.PlayMode.Stubs
     public sealed class StubAnimalConfig : IAnimalConfig
     {
         public FoodChainRole Role { get; }
-        public AnimalBody BodyPrefab { get; }
+        public string BodyKey { get; }
         public IMovementConfig Movement { get; }
 
-        public StubAnimalConfig(FoodChainRole role, AnimalBody bodyPrefab, IMovementConfig movement)
+        public StubAnimalConfig(FoodChainRole role, string bodyKey, IMovementConfig movement)
         {
             Role = role;
-            BodyPrefab = bodyPrefab;
+            BodyKey = bodyKey;
             Movement = movement;
         }
     }

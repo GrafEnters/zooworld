@@ -4,6 +4,9 @@
     "references": [
         "ZooWorld.Core",
         "UniTask",
+        "UniTask.Addressables",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
         "VContainer"
     ],
     "includePlatforms": [],

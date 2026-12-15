@@ -1,6 +1,6 @@
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using ZooWorld.Core.FoodChain;
-using ZooWorld.Gameplay.Animals;
 
 namespace ZooWorld.Gameplay.Configs
 {
@@ -8,11 +8,11 @@ namespace ZooWorld.Gameplay.Configs
     public sealed class AnimalConfig : ScriptableObject, IAnimalConfig
     {
         [SerializeField] private FoodChainRole _role;
-        [SerializeField] private AnimalBody _bodyPrefab;
+        [SerializeField] private AssetReferenceGameObject _body;
         [SerializeField] private MovementConfig _movement;
 
         public FoodChainRole Role => _role;
-        public AnimalBody BodyPrefab => _bodyPrefab;
+        public string BodyKey => _body.AssetGUID;
         public IMovementConfig Movement => _movement;
     }
 }

@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -6,33 +8,56 @@ namespace ZooWorld.Gameplay.Animals
 {
     public sealed class AnimalBodyPool
     {
-        private readonly Dictionary<AnimalBody, ObjectPool<AnimalBody>> _pools = new();
+        private readonly IBodyPrefabLoader _loader;
+        private readonly Dictionary<string, ObjectPool<AnimalBody>> _pools = new();
 
-        public AnimalBody Get(AnimalBody prefab, Vector3 position)
+        public AnimalBodyPool(IBodyPrefabLoader loader)
         {
-            if (!_pools.TryGetValue(prefab, out var pool))
-            {
-                pool = CreatePool(prefab);
-                _pools.Add(prefab, pool);
-            }
-
-            var body = pool.Get();
-            body.PlaceAt(position);
-            return body;
+            _loader = loader;
         }
 
-        public void Release(AnimalBody prefab, AnimalBody body)
+        public async UniTask<AnimalBody> RentAsync(string key, CancellationToken cancellation)
         {
-            _pools[prefab].Release(body);
+            if (!_pools.TryGetValue(key, out var pool))
+            {
+                pool = CreatePool(await _loader.LoadAsync(key, cancellation));
+                _pools.Add(key, pool);
+            }
+
+            return pool.Get();
+        }
+
+        public void Return(string key, AnimalBody body)
+        {
+            var pool = _pools[key];
+            pool.Release(body);
+
+            if (pool.CountActive == 0)
+            {
+                pool.Dispose();
+                _pools.Remove(key);
+                _loader.Unload(key);
+            }
         }
 
         private static ObjectPool<AnimalBody> CreatePool(AnimalBody prefab)
         {
             return new ObjectPool<AnimalBody>(
-                createFunc: () => Object.Instantiate(prefab),
-                actionOnGet: body => body.gameObject.SetActive(true),
-                actionOnRelease: body => body.gameObject.SetActive(false),
+                createFunc: () => CreateHidden(prefab),
+                actionOnRelease: Hide,
                 actionOnDestroy: body => Object.Destroy(body.gameObject));
+        }
+
+        private static AnimalBody CreateHidden(AnimalBody prefab)
+        {
+            var body = Object.Instantiate(prefab);
+            Hide(body);
+            return body;
+        }
+
+        private static void Hide(AnimalBody body)
+        {
+            body.gameObject.SetActive(false);
         }
     }
 }

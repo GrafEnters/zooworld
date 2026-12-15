@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: Snake
   m_EditorClassIdentifier: ZooWorld.Gameplay::ZooWorld.Gameplay.Configs.AnimalConfig
   _role: 1
-  _bodyPrefab: {fileID: 3276258811231902536, guid: 8e5ee86b62cca3a448223971c64536b5, type: 3}
+  _body:
+    m_AssetGUID: 8e5ee86b62cca3a448223971c64536b5
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
   _movement: {fileID: 11400000, guid: 800a1837e3455c44a80484aa1663c8a9, type: 2}

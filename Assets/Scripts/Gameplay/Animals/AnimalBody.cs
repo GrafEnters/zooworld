@@ -19,9 +19,10 @@ namespace ZooWorld.Gameplay.Animals
 
         private Rigidbody _rigidbody;
 
-        public void PlaceAt(Vector3 position)
+        public void AppearAt(Vector3 position)
         {
             transform.position = position;
+            gameObject.SetActive(true);
             _rigidbody.position = position;
             _rigidbody.linearVelocity = Vector3.zero;
             _rigidbody.angularVelocity = Vector3.zero;
