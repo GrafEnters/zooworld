@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="ZooWorld.Core" preserve="all" />
+  <assembly fullname="ZooWorld.Gameplay" preserve="all" />
+  <assembly fullname="ZooWorld.UI" preserve="all" />
+</linker>
