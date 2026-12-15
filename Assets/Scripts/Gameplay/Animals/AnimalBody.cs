@@ -9,14 +9,35 @@ namespace ZooWorld.Gameplay.Animals
     {
         public event Action<IAnimalBody, IAnimalBody> Collided;
 
-        public Vector3 Position => throw new NotImplementedException();
+        public Vector3 Position => transform.position;
 
         public Vector3 Velocity
         {
-            get => throw new NotImplementedException();
-            set => throw new NotImplementedException();
+            get => _rigidbody.linearVelocity;
+            set => _rigidbody.linearVelocity = value;
         }
 
-        public void PlaceAt(Vector3 position) => throw new NotImplementedException();
+        private Rigidbody _rigidbody;
+
+        public void PlaceAt(Vector3 position)
+        {
+            transform.position = position;
+            _rigidbody.position = position;
+            _rigidbody.linearVelocity = Vector3.zero;
+            _rigidbody.angularVelocity = Vector3.zero;
+        }
+
+        private void Awake()
+        {
+            _rigidbody = GetComponent<Rigidbody>();
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (collision.gameObject.TryGetComponent<AnimalBody>(out var other))
+            {
+                Collided?.Invoke(this, other);
+            }
+        }
     }
 }

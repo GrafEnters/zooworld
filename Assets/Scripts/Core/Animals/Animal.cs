@@ -9,15 +9,36 @@ namespace ZooWorld.Core.Animals
     {
         public event Action<Animal> Died;
 
-        public FoodChainRole Role => throw new NotImplementedException();
-        public IAnimalBody Body => throw new NotImplementedException();
-        public bool IsAlive => throw new NotImplementedException();
-        public Vector3 Position => throw new NotImplementedException();
+        public FoodChainRole Role { get; }
+        public IAnimalBody Body { get; }
+        public bool IsAlive { get; private set; } = true;
+        public Vector3 Position => IsAlive ? Body.Position : _placeOfDeath;
 
-        public Animal(FoodChainRole role, IAnimalBody body, IMovement movement) => throw new NotImplementedException();
+        private readonly IMovement _movement;
+        private Vector3 _placeOfDeath;
 
-        public void Tick(float deltaTime) => throw new NotImplementedException();
+        public Animal(FoodChainRole role, IAnimalBody body, IMovement movement)
+        {
+            Role = role;
+            Body = body;
+            _movement = movement;
+        }
 
-        public void Die() => throw new NotImplementedException();
+        public void Tick(float deltaTime)
+        {
+            Body.Velocity = _movement.NextVelocity(new BodyState(Body.Position, Body.Velocity), deltaTime);
+        }
+
+        public void Die()
+        {
+            if (!IsAlive)
+            {
+                return;
+            }
+
+            _placeOfDeath = Body.Position;
+            IsAlive = false;
+            Died?.Invoke(this);
+        }
     }
 }

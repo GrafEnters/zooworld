@@ -4,10 +4,23 @@ namespace ZooWorld.Core.Randomness
 {
     public sealed class SeededRandom : IRandom
     {
-        public SeededRandom(int seed) => throw new NotImplementedException();
+        private const int StepsExactInFloat = 1 << 24;
 
-        public float NextValue() => throw new NotImplementedException();
+        private readonly Random _random;
 
-        public IRandom Fork() => throw new NotImplementedException();
+        public SeededRandom(int seed)
+        {
+            _random = new Random(seed);
+        }
+
+        public float NextValue()
+        {
+            return _random.Next(StepsExactInFloat) / (float)StepsExactInFloat;
+        }
+
+        public IRandom Fork()
+        {
+            return new SeededRandom(_random.Next());
+        }
     }
 }

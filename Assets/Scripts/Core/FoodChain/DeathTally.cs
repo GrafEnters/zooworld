@@ -1,5 +1,3 @@
-using System;
-
 namespace ZooWorld.Core.FoodChain
 {
     public readonly struct DeathTally
@@ -13,6 +11,11 @@ namespace ZooWorld.Core.FoodChain
             Predators = predators;
         }
 
-        public DeathTally Add(FoodChainRole role) => throw new NotImplementedException();
+        public DeathTally Add(FoodChainRole role)
+        {
+            return role == FoodChainRole.Predator
+                ? new DeathTally(Prey, Predators + 1)
+                : new DeathTally(Prey + 1, Predators);
+        }
     }
 }
